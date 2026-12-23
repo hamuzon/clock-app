@@ -52,3 +52,23 @@ body {
     line-height: 1.5;
     opacity: 0.8;
 }
+
+#time {
+    font-variant-numeric: tabular-nums;
+}
+
+#time-main,
+#time-ms {
+    display: inline-block;
+}
+
+#time-main {
+    min-width: 4.8em;
+}
+
+#time-ms {
+    min-width: 1.35em;
+    font-size: 0.42em;
+    opacity: 0.72;
+    text-align: left;
+}

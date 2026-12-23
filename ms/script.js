@@ -1,4 +1,6 @@
 const elTime = document.getElementById('time');
+const elTimeMain = document.getElementById('time-main');
+const elTimeMs = document.getElementById('time-ms');
 const elDate = document.getElementById('date');
 
 const endpoints = [
@@ -116,8 +118,8 @@ function layout() {
     const isLandscape = w > h;
 
     const timeSize = isLandscape
-        ? Math.min(w * 0.09, h * 0.32)
-        : w * 0.125;
+        ? Math.min(w * 0.11, h * 0.32)
+        : w * 0.15;
 
     const dateSize = isLandscape
         ? timeSize * 0.48
@@ -135,7 +137,8 @@ function tick() {
     const s = String(now.getSeconds()).padStart(2, '0');
     const ms = String(now.getMilliseconds()).padStart(3, '0');
 
-    elTime.textContent = `${h}:${m}:${s}.${ms}`;
+    elTimeMain.textContent = `${h}:${m}:${s}`;
+    elTimeMs.textContent = `.${ms}`;
 
     const y = String(now.getFullYear() % 100).padStart(2, '0');
     const mo = String(now.getMonth() + 1).padStart(2, '0');
