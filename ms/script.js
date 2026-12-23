@@ -21,6 +21,7 @@ const endpoints = [
 let offset = 0;
 let synced = false;
 let lastSync = 0;
+let lastShown = -1;
 const syncInterval = 5 * 60 * 1000;
 
 async function syncTime() {
@@ -131,6 +132,14 @@ function layout() {
 
 function tick() {
     const now = nowTime();
+    const shown = Math.floor(now.getTime() / 50);
+
+    if (shown === lastShown) {
+        requestAnimationFrame(tick);
+        return;
+    }
+
+    lastShown = shown;
 
     const h = String(now.getHours()).padStart(2, '0');
     const m = String(now.getMinutes()).padStart(2, '0');
