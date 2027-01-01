@@ -5,7 +5,23 @@ const elZoneBrief = document.getElementById('zoneBrief');
 const elZoneDisplay = document.getElementById('zoneDisplay');
 const elPanel = document.getElementById('tzPanel');
 const elSettingsBtn = document.getElementById('tzSettingsBtn');
+const elNearbyZone = document.getElementById('nearbyZone');
 let panelTimer = null;
+
+const urlParams = new URLSearchParams(location.search);
+const requestedTz = urlParams.get('tz');
+const offsetMatch = requestedTz && requestedTz.match(/^UTC([+-])(\d{1,2})(?::?(\d{2}))?$/i);
+const fixedOffsetMinutes = offsetMatch
+    ? (offsetMatch[1] === '-' ? -1 : 1) * (Number(offsetMatch[2]) * 60 + Number(offsetMatch[3] || 0))
+    : null;
+const fixedOffsetLabel = fixedOffsetMinutes === null
+    ? null
+    : `UTC${fixedOffsetMinutes < 0 ? '-' : '+'}${String(Math.floor(Math.abs(fixedOffsetMinutes) / 60)).padStart(2, '0')}:${String(Math.abs(fixedOffsetMinutes) % 60).padStart(2, '0')}`;
+
+if (requestedTz && requestedTz.toUpperCase() === 'JST') {
+    urlParams.set('tz', 'Asia/Tokyo');
+    history.replaceState(null, '', `${location.pathname}?${urlParams}${location.hash}`);
+}
 
 const tzTools = window.TimeZoneTools.init({
     language: 'ja'
@@ -14,7 +30,7 @@ const tzTools = window.TimeZoneTools.init({
 let zoneTimer = null;
 
 function showZoneBriefly() {
-    elZoneBrief.textContent = tzTools.getCityName() + ' / ' + tzTools.timeZone;
+    elZoneBrief.textContent = fixedOffsetLabel || (tzTools.getCityName() + ' / ' + tzTools.timeZone);
     elZoneBrief.classList.add('show');
     clearTimeout(zoneTimer);
     zoneTimer = setTimeout(() => {
@@ -37,7 +53,19 @@ function layout() {
 }
 
 function tick() {
-    const parts = tzTools.getParts(new Date());
+    const parts = fixedOffsetMinutes === null
+        ? tzTools.getParts(new Date())
+        : (() => {
+            const d = new Date(Date.now() + fixedOffsetMinutes * 60000);
+            return {
+                year: d.getUTCFullYear(),
+                month: d.getUTCMonth() + 1,
+                day: d.getUTCDate(),
+                hour: d.getUTCHours(),
+                minute: d.getUTCMinutes(),
+                second: d.getUTCSeconds()
+            };
+        })();
     const h = String(parts.hour).padStart(2, '0');
     const m = String(parts.minute).padStart(2, '0');
     const s = String(parts.second).padStart(2, '0');
@@ -52,7 +80,7 @@ function tick() {
 
 window.addEventListener('resize', layout);
 layout();
-elZone.textContent = tzTools.getCityName() + ' / ' + tzTools.timeZone;
+elZone.textContent = fixedOffsetLabel || (tzTools.getCityName() + ' / ' + tzTools.timeZone);
 tzTools.updateDisplay(new Date());
 requestAnimationFrame(tick);
 showZoneBriefly();
@@ -83,3 +111,16 @@ elPanel.addEventListener('pointerdown', schedulePanelClose);
 elPanel.addEventListener('change', schedulePanelClose);
 
 applyZoneDisplay();
+
+if (fixedOffsetLabel) {
+    elNearbyZone.hidden = false;
+    elNearbyZone.addEventListener('click', () => {
+        const select = document.getElementById('tzSelect');
+        const option = [...select.options].find(item => item.textContent.includes(fixedOffsetLabel.replace('UTC', 'UTC')));
+        if (option) {
+            const url = new URL(location.href);
+            url.searchParams.set('tz', option.value);
+            location.href = url.toString();
+        }
+    });
+}

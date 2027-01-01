@@ -139,3 +139,15 @@ body {
 #tzPanel .panel-detail b {
     color: white;
 }
+
+#nearbyZone {
+    width: 100%;
+    margin-top: 0.75rem;
+    padding: 0.65rem 0.9rem;
+    border: 1px solid rgb(255 255 255 / 22%);
+    border-radius: 0.75rem;
+    background: #1c1c1c;
+    color: white;
+    font: inherit;
+    cursor: pointer;
+}
