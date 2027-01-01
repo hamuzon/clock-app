@@ -51,8 +51,12 @@ body {
 }
 
 #zone {
+    position: fixed;
+    left: 50%;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 1rem);
+    transform: translateX(-50%);
+    width: max-content;
     max-width: calc(100vw - 2rem);
-    margin-top: 0.35rem;
     font-size: 0.85rem;
     line-height: 1.4;
     text-align: center;
