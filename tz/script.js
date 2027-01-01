@@ -101,7 +101,6 @@ function layout() {
         : timeSize * 0.52;
     elTime.style.fontSize = `${timeSize}px`;
     elDate.style.fontSize = `${dateSize}px`;
-    elZone.style.fontSize = `${Math.max(14, dateSize * 0.42)}px`;
 }
 
 function partsInTimeZone(date) {
