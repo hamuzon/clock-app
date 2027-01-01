@@ -2,6 +2,10 @@ const elTime = document.getElementById('time');
 const elDate = document.getElementById('date');
 const elZone = document.getElementById('zone');
 const elZoneBrief = document.getElementById('zoneBrief');
+const elZoneDisplay = document.getElementById('zoneDisplay');
+const elPanel = document.getElementById('tzPanel');
+const elSettingsBtn = document.getElementById('tzSettingsBtn');
+let panelTimer = null;
 
 const tzTools = window.TimeZoneTools.init({
     language: 'ja'
@@ -45,3 +49,30 @@ elZone.textContent = tzTools.getCityName() + ' / ' + tzTools.timeZone;
 tzTools.updateDisplay(new Date());
 requestAnimationFrame(tick);
 showZoneBriefly();
+
+function applyZoneDisplay() {
+    const value = localStorage.getItem('clock-tz-zone-display') || 'always';
+    elZoneDisplay.value = value;
+    elZone.hidden = value === 'hidden';
+}
+
+function schedulePanelClose() {
+    clearTimeout(panelTimer);
+    if (elPanel.hidden) return;
+    panelTimer = setTimeout(() => {
+        elPanel.hidden = true;
+        elSettingsBtn.setAttribute('aria-expanded', 'false');
+    }, 5000);
+}
+
+elZoneDisplay.addEventListener('change', () => {
+    localStorage.setItem('clock-tz-zone-display', elZoneDisplay.value);
+    applyZoneDisplay();
+    schedulePanelClose();
+});
+
+elSettingsBtn.addEventListener('click', schedulePanelClose);
+elPanel.addEventListener('pointerdown', schedulePanelClose);
+elPanel.addEventListener('change', schedulePanelClose);
+
+applyZoneDisplay();
