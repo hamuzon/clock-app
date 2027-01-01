@@ -8,6 +8,7 @@ const elSettingsBtn = document.getElementById('tzSettingsBtn');
 const elNearbyZone = document.getElementById('nearbyZone');
 const elAliasRedirect = document.getElementById('aliasRedirect');
 const elUtcOffsetSelect = document.getElementById('utcOffsetSelect');
+const elThemeSelect = document.getElementById('themeSelect');
 let panelTimer = null;
 
 const urlParams = new URLSearchParams(location.search);
@@ -273,3 +274,26 @@ elUtcOffsetSelect.addEventListener('change', () => {
     url.searchParams.set('tz', elUtcOffsetSelect.value);
     location.href = url.toString().replace('tz=UTC%2B', 'tz=UTC+');
 });
+
+function applyTheme() {
+    const value = localStorage.getItem('clock-tz-theme') || 'auto';
+    elThemeSelect.value = value;
+    const light = value === 'light' || (value === 'auto' && matchMedia('(prefers-color-scheme: light)').matches);
+    document.body.classList.toggle('light', light);
+}
+
+elThemeSelect.addEventListener('change', () => {
+    localStorage.setItem('clock-tz-theme', elThemeSelect.value);
+    applyTheme();
+    schedulePanelClose();
+});
+
+matchMedia('(prefers-color-scheme: light)').addEventListener('change', applyTheme);
+applyTheme();
+
+if (language === 'en') {
+    document.querySelector('label[for="themeSelect"]').textContent = 'Theme';
+    elThemeSelect.options[0].textContent = 'Auto';
+    elThemeSelect.options[1].textContent = 'Dark';
+    elThemeSelect.options[2].textContent = 'Light';
+}

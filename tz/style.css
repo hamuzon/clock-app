@@ -180,3 +180,42 @@ body {
     height: 1rem;
     accent-color: white;
 }
+
+body.light {
+    background: white;
+    color: black;
+}
+
+body.light #zoneBrief {
+    background: rgb(0 0 0 / 10%);
+}
+
+body.light #tzSettingsBtn.settings-btn {
+    color: black;
+}
+
+body.light #tzPanel.tz-panel {
+    border-color: rgb(0 0 0 / 14%);
+    background: rgb(255 255 255 / 94%);
+    color: black;
+    box-shadow: 0 20px 60px rgb(0 0 0 / 18%);
+}
+
+body.light #tzPanel .panel-label {
+    color: rgb(0 0 0 / 78%);
+}
+
+body.light #tzPanel select,
+body.light #nearbyZone {
+    border-color: rgb(0 0 0 / 18%);
+    background: white;
+    color: black;
+}
+
+body.light #tzPanel .panel-detail {
+    color: rgb(0 0 0 / 68%);
+}
+
+body.light #tzPanel .panel-detail b {
+    color: black;
+}
