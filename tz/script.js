@@ -138,4 +138,5 @@ function showSettingsIconBriefly() {
 }
 
 document.addEventListener('pointerdown', showSettingsIconBriefly);
+document.addEventListener('pointermove', showSettingsIconBriefly);
 showSettingsIconBriefly();
