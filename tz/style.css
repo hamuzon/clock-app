@@ -70,7 +70,7 @@ body {
 #zoneBrief {
     position: fixed;
     left: 50%;
-    top: calc(env(safe-area-inset-top, 0px) + 1rem);
+    top: calc(env(safe-area-inset-top, 0px) + 1.75rem);
     transform: translateX(-50%);
     max-width: calc(100vw - 7rem);
     padding: 0.45rem 0.9rem;
