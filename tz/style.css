@@ -118,7 +118,8 @@ body {
 }
 
 #tzSettingsBtn.settings-btn.idle {
-    opacity: 0;
+    opacity: 0 !important;
+    visibility: hidden;
     pointer-events: none;
 }
 
