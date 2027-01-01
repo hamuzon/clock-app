@@ -56,7 +56,7 @@ body {
 #zone {
     position: fixed;
     left: 50%;
-    bottom: calc(env(safe-area-inset-bottom, 0px) + 2.25rem);
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 3rem);
     transform: translateX(-50%);
     width: max-content;
     max-width: calc(100vw - 2rem);
@@ -70,7 +70,7 @@ body {
 #zoneBrief {
     position: fixed;
     left: 50%;
-    top: calc(env(safe-area-inset-top, 0px) + 1.75rem);
+    top: calc(env(safe-area-inset-top, 0px) + 1.25rem);
     transform: translateX(-50%);
     max-width: calc(100vw - 7rem);
     padding: 0.45rem 0.9rem;
