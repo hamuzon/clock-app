@@ -51,11 +51,21 @@ body {
 }
 
 #zone {
+    max-width: calc(100vw - 2rem);
+    margin-top: 0.35rem;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    text-align: center;
+    opacity: 0.55;
+    overflow-wrap: anywhere;
+}
+
+#zoneBrief {
     position: fixed;
     left: 50%;
-    top: calc(50% + 9rem);
+    top: calc(env(safe-area-inset-top, 0px) + 1rem);
     transform: translateX(-50%);
-    max-width: calc(100vw - 2rem);
+    max-width: calc(100vw - 7rem);
     padding: 0.45rem 0.9rem;
     border-radius: 999px;
     background: rgb(255 255 255 / 12%);
@@ -66,10 +76,11 @@ body {
     overflow-wrap: anywhere;
     pointer-events: none;
     transition: opacity 0.35s ease;
+    z-index: 9;
 }
 
-#zone.show {
-    opacity: 0.85;
+#zoneBrief.show {
+    opacity: 0.9;
 }
 
 .material-symbols-outlined {

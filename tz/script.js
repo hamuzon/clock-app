@@ -1,6 +1,7 @@
 const elTime = document.getElementById('time');
 const elDate = document.getElementById('date');
 const elZone = document.getElementById('zone');
+const elZoneBrief = document.getElementById('zoneBrief');
 
 const tzTools = window.TimeZoneTools.init({
     language: 'ja'
@@ -9,11 +10,11 @@ const tzTools = window.TimeZoneTools.init({
 let zoneTimer = null;
 
 function showZoneBriefly() {
-    elZone.textContent = tzTools.getCityName() + ' / ' + tzTools.timeZone;
-    elZone.classList.add('show');
+    elZoneBrief.textContent = tzTools.getCityName() + ' / ' + tzTools.timeZone;
+    elZoneBrief.classList.add('show');
     clearTimeout(zoneTimer);
     zoneTimer = setTimeout(() => {
-        elZone.classList.remove('show');
+        elZoneBrief.classList.remove('show');
     }, 1800);
 }
 
@@ -40,6 +41,7 @@ function tick() {
 
 window.addEventListener('resize', layout);
 layout();
+elZone.textContent = tzTools.getCityName() + ' / ' + tzTools.timeZone;
 tzTools.updateDisplay(new Date());
 requestAnimationFrame(tick);
 showZoneBriefly();
