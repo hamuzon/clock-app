@@ -37,13 +37,22 @@ const alias = aliasKey ? aliasZones[aliasKey] : null;
 const isJst = aliasKey === 'JST';
 const isUtc = requestedTz && requestedTz.toUpperCase() === 'UTC';
 const offsetMatch = requestedTz && requestedTz.match(/^UTC\s*([+-])?\s*(\d{1,2})(?::?(\d{2}))?$/i);
-const fixedOffsetMinutes = alias
+const validOffsetMinutes = [-720,-660,-600,-570,-540,-480,-420,-360,-300,-240,-210,-180,-120,-60,0,60,120,180,210,240,270,300,330,345,360,390,420,480,525,540,570,600,630,660,720,765,780,825,840];
+function nearestValidOffset(minutes) {
+    return validOffsetMinutes.reduce((best, value) => Math.abs(value - minutes) < Math.abs(best - minutes) ? value : best, validOffsetMinutes[0]);
+}
+const rawFixedOffsetMinutes = alias
     ? alias[1]
     : isUtc
         ? 0
         : offsetMatch
             ? (offsetMatch[1] === '-' ? -1 : 1) * (Number(offsetMatch[2]) * 60 + Number(offsetMatch[3] || 0))
             : null;
+const fixedOffsetMinutes = rawFixedOffsetMinutes === null
+    ? null
+    : offsetMatch
+        ? nearestValidOffset(rawFixedOffsetMinutes)
+        : rawFixedOffsetMinutes;
 const fixedOffsetLabel = fixedOffsetMinutes === null
     ? null
     : alias
