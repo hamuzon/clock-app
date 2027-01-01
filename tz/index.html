@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Clock | Time Zone</title>
+    <meta name="description" content="タイムゾーンを指定して現在時刻を表示する時計です。">
+    <link rel="icon" href="../icon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Potta+One&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../utils/timezone.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <div class="header-controls">
+            <button id="tzSettingsBtn" class="settings-btn" type="button" aria-label="設定" aria-expanded="false">
+                <span class="material-symbols-outlined" aria-hidden="true">settings</span>
+            </button>
+            <section id="tzPanel" class="tz-panel" hidden aria-label="設定">
+                <label class="panel-label" for="tzSelect" data-tz-label="timeZone">タイムゾーンを選択</label>
+                <select id="tzSelect" aria-label="タイムゾーン"></select>
+                <div id="tzCurrentDetail" class="panel-detail"></div>
+                <button id="nearbyZone" type="button" hidden>近くの地域にする</button>
+                <hr class="panel-divider">
+                <label class="panel-label" for="langSelect" data-tz-label="language">言語を選択</label>
+                <select id="langSelect" aria-label="Language">
+                    <option value="ja">日本語</option>
+                    <option value="en">English</option>
+                </select>
+                <label class="check-row" for="aliasRedirect">
+                    <input id="aliasRedirect" type="checkbox">
+                    <span>UTC・JST指定を地域へ移動</span>
+                </label>
+                <label class="panel-label" for="utcOffsetSelect">UTC一覧</label>
+                <select id="utcOffsetSelect" aria-label="UTC一覧"></select>
+                <label class="panel-label" for="themeSelect">テーマ</label>
+                <select id="themeSelect" aria-label="テーマ">
+                    <option value="auto">自動</option>
+                    <option value="dark">ダーク</option>
+                    <option value="light">ライト</option>
+                </select>
+                <label class="panel-label" for="zoneDisplay">下のタイムゾーン表示</label>
+                <select id="zoneDisplay" aria-label="下のタイムゾーン表示">
+                    <option value="always">常時表示</option>
+                    <option value="hidden">非表示</option>
+                </select>
+            </section>
+        </div>
+        <main id="clock">
+            <div id="center">
+                <div id="time">00:00:00</div>
+                <div id="date">00/00/00</div>
+            </div>
+        </main>
+        <div id="zone"></div>
+        <div id="zoneBrief"></div>
+    </div>
+    <script src="../utils/timezone-ja.js"></script>
+    <script src="../utils/timezone.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
