@@ -92,13 +92,13 @@ body {
     z-index: 10;
 }
 
-.settings-btn {
+#tzSettingsBtn.settings-btn {
     color: white;
     opacity: 0.28;
 }
 
-.settings-btn:hover,
-.settings-btn:focus-visible {
+#tzSettingsBtn.settings-btn:hover,
+#tzSettingsBtn.settings-btn:focus-visible {
     opacity: 0.9;
 }
 
