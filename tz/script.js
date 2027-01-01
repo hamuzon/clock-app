@@ -6,20 +6,34 @@ const elZoneDisplay = document.getElementById('zoneDisplay');
 const elPanel = document.getElementById('tzPanel');
 const elSettingsBtn = document.getElementById('tzSettingsBtn');
 const elNearbyZone = document.getElementById('nearbyZone');
+const elAliasRedirect = document.getElementById('aliasRedirect');
 let panelTimer = null;
 
 const urlParams = new URLSearchParams(location.search);
 const requestedTz = urlParams.get('tz');
+const isJst = requestedTz && requestedTz.toUpperCase() === 'JST';
+const isUtc = requestedTz && requestedTz.toUpperCase() === 'UTC';
 const offsetMatch = requestedTz && requestedTz.match(/^UTC([+-])(\d{1,2})(?::?(\d{2}))?$/i);
-const fixedOffsetMinutes = offsetMatch
-    ? (offsetMatch[1] === '-' ? -1 : 1) * (Number(offsetMatch[2]) * 60 + Number(offsetMatch[3] || 0))
-    : null;
+const fixedOffsetMinutes = isJst
+    ? 540
+    : isUtc
+        ? 0
+        : offsetMatch
+            ? (offsetMatch[1] === '-' ? -1 : 1) * (Number(offsetMatch[2]) * 60 + Number(offsetMatch[3] || 0))
+            : null;
 const fixedOffsetLabel = fixedOffsetMinutes === null
+    ? null
+    : isJst
+        ? 'JST'
+        : isUtc
+            ? 'UTC'
+            : `UTC${fixedOffsetMinutes < 0 ? '-' : '+'}${String(Math.floor(Math.abs(fixedOffsetMinutes) / 60)).padStart(2, '0')}:${String(Math.abs(fixedOffsetMinutes) % 60).padStart(2, '0')}`;
+const fixedOffsetSearchLabel = fixedOffsetMinutes === null
     ? null
     : `UTC${fixedOffsetMinutes < 0 ? '-' : '+'}${String(Math.floor(Math.abs(fixedOffsetMinutes) / 60)).padStart(2, '0')}:${String(Math.abs(fixedOffsetMinutes) % 60).padStart(2, '0')}`;
 
-if (requestedTz && requestedTz.toUpperCase() === 'JST') {
-    urlParams.set('tz', 'Asia/Tokyo');
+if (isJst || isUtc) {
+    urlParams.set('tz', fixedOffsetLabel);
     history.replaceState(null, '', `${location.pathname}?${urlParams}${location.hash}`);
 }
 
@@ -116,7 +130,7 @@ if (fixedOffsetLabel) {
     elNearbyZone.hidden = false;
     elNearbyZone.addEventListener('click', () => {
         const select = document.getElementById('tzSelect');
-        const option = [...select.options].find(item => item.textContent.includes(fixedOffsetLabel.replace('UTC', 'UTC')));
+        const option = [...select.options].find(item => item.textContent.includes(fixedOffsetSearchLabel));
         if (option) {
             const url = new URL(location.href);
             url.searchParams.set('tz', option.value);
@@ -140,3 +154,38 @@ function showSettingsIconBriefly() {
 document.addEventListener('pointerdown', showSettingsIconBriefly);
 document.addEventListener('pointermove', showSettingsIconBriefly);
 showSettingsIconBriefly();
+
+function representativeZone() {
+    if (isJst) return 'Asia/Tokyo';
+    const select = document.getElementById('tzSelect');
+    const option = [...select.options].find(item => item.textContent.includes(fixedOffsetSearchLabel));
+    return option ? option.value : null;
+}
+
+function applyAliasRedirectSetting() {
+    elAliasRedirect.value = localStorage.getItem('clock-tz-alias-redirect') || 'off';
+}
+
+elAliasRedirect.addEventListener('change', () => {
+    localStorage.setItem('clock-tz-alias-redirect', elAliasRedirect.value);
+    schedulePanelClose();
+    if (elAliasRedirect.value === 'on' && fixedOffsetLabel) {
+        const zone = representativeZone();
+        if (zone) {
+            const url = new URL(location.href);
+            url.searchParams.set('tz', zone);
+            location.href = url.toString();
+        }
+    }
+});
+
+applyAliasRedirectSetting();
+
+if (elAliasRedirect.value === 'on' && fixedOffsetLabel) {
+    const zone = representativeZone();
+    if (zone) {
+        const url = new URL(location.href);
+        url.searchParams.set('tz', zone);
+        location.replace(url.toString());
+    }
+}
