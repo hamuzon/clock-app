@@ -85,7 +85,7 @@ const tzTools = window.TimeZoneTools.init({
 
 if (fixedOffsetLabel && elAliasRedirectValue() === 'off') {
     const keepUrl = new URL(location.href);
-    keepUrl.searchParams.set('tz', requestedTz);
+    keepUrl.searchParams.set('tz', fixedOffsetLabel);
     history.replaceState(null, '', keepUrl.toString().replace('tz=UTC%2B', 'tz=UTC+'));
 }
 
