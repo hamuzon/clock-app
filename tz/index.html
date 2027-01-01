@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Clock | Time Zone</title>
+    <meta name="description" content="タイムゾーンを指定して現在時刻を表示する時計です。">
+    <link rel="icon" href="../icon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Potta+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <header id="menu">
+            <label for="timezone">タイムゾーン</label>
+            <select id="timezone" aria-label="タイムゾーン"></select>
+        </header>
+        <main id="clock">
+            <div id="center">
+                <div id="time">00:00:00</div>
+                <div id="date">00/00/00</div>
+                <div id="zone"></div>
+            </div>
+        </main>
+    </div>
+    <script src="timezone-ja.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
