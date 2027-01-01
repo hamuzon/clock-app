@@ -38,8 +38,15 @@ function layout() {
 
 function tick() {
     const parts = tzTools.getParts(new Date());
-    elTime.textContent = `${parts.hour}:${parts.minute}:${parts.second}`;
-    elDate.textContent = `${String(parts.year).slice(-2)}/${parts.month}/${parts.day}`;
+    const h = String(parts.hour).padStart(2, '0');
+    const m = String(parts.minute).padStart(2, '0');
+    const s = String(parts.second).padStart(2, '0');
+    elTime.textContent = `${h}:${m}:${s}`;
+
+    const y = String(parts.year % 100).padStart(2, '0');
+    const mo = String(parts.month).padStart(2, '0');
+    const d = String(parts.day).padStart(2, '0');
+    elDate.textContent = `${y}/${mo}/${d}`;
     requestAnimationFrame(tick);
 }
 
