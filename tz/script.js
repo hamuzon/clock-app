@@ -129,11 +129,10 @@ applyZoneDisplay();
 if (fixedOffsetLabel) {
     elNearbyZone.hidden = false;
     elNearbyZone.addEventListener('click', () => {
-        const select = document.getElementById('tzSelect');
-        const option = [...select.options].find(item => item.textContent.includes(fixedOffsetSearchLabel));
-        if (option) {
+        const zone = representativeZone();
+        if (zone) {
             const url = new URL(location.href);
-            url.searchParams.set('tz', option.value);
+            url.searchParams.set('tz', zone);
             location.href = url.toString();
         }
     });
