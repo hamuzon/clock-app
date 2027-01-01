@@ -58,7 +58,14 @@ if (alias || isUtc) {
     history.replaceState(null, '', `${location.pathname}?${urlParams}${location.hash}`);
 }
 
-const language = urlParams.get('lang') === 'en' ? 'en' : 'ja';
+const languageParameter = urlParams.get('lang');
+const language = languageParameter === 'en'
+    ? 'en'
+    : languageParameter === 'ja'
+        ? 'ja'
+        : navigator.language.toLowerCase().startsWith('ja')
+            ? 'ja'
+            : 'en';
 document.documentElement.lang = language;
 
 const tzTools = window.TimeZoneTools.init({
