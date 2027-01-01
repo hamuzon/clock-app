@@ -2,6 +2,8 @@ const elTime = document.getElementById('time');
 const elDate = document.getElementById('date');
 const elZone = document.getElementById('zone');
 const elTimezone = document.getElementById('timezone');
+const elMenu = document.getElementById('menu');
+const elSettingsBtn = document.getElementById('settingsBtn');
 
 const supportedTimeZones = typeof Intl.supportedValuesOf === 'function'
     ? Intl.supportedValuesOf('timeZone')
@@ -56,6 +58,27 @@ if (!timeZones.includes(timeZone)) {
 }
 
 elTimezone.value = timeZone;
+
+elSettingsBtn.addEventListener('click', () => {
+    const open = elMenu.hidden;
+    elMenu.hidden = !open;
+    elSettingsBtn.setAttribute('aria-expanded', String(open));
+});
+
+document.addEventListener('click', event => {
+    if (!elMenu.hidden && !elMenu.contains(event.target) && event.target !== elSettingsBtn) {
+        elMenu.hidden = true;
+        elSettingsBtn.setAttribute('aria-expanded', 'false');
+    }
+});
+
+document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !elMenu.hidden) {
+        elMenu.hidden = true;
+        elSettingsBtn.setAttribute('aria-expanded', 'false');
+        elSettingsBtn.focus();
+    }
+});
 
 elTimezone.addEventListener('change', () => {
     timeZone = elTimezone.value;

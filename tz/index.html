@@ -13,10 +13,11 @@
 </head>
 <body>
     <div id="app">
-        <header id="menu">
+        <button id="settingsBtn" type="button" aria-label="設定" aria-expanded="false">⚙</button>
+        <section id="menu" hidden aria-label="設定">
             <label for="timezone">タイムゾーン</label>
             <select id="timezone" aria-label="タイムゾーン"></select>
-        </header>
+        </section>
         <main id="clock">
             <div id="center">
                 <div id="time">00:00:00</div>
