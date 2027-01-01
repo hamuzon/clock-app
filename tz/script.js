@@ -276,7 +276,7 @@ elUtcOffsetSelect.addEventListener('change', () => {
 });
 
 function applyTheme() {
-    const value = localStorage.getItem('clock-tz-theme') || 'dark';
+    const value = localStorage.getItem('clock-tz-theme') || 'auto';
     elThemeSelect.value = value;
     const light = value === 'light' || (value === 'auto' && matchMedia('(prefers-color-scheme: light)').matches);
     document.body.classList.toggle('light', light);
