@@ -103,7 +103,28 @@ body {
     opacity: 0.9;
 }
 
-.tz-panel {
-    color: #292431;
+#tzPanel.tz-panel {
+    border-color: rgb(255 255 255 / 18%);
+    background: rgb(20 20 20 / 94%);
+    color: white;
     font-family: sans-serif;
+    box-shadow: 0 20px 60px rgb(0 0 0 / 45%);
+}
+
+#tzPanel .panel-label {
+    color: rgb(255 255 255 / 82%);
+}
+
+#tzPanel select {
+    border-color: rgb(255 255 255 / 22%);
+    background: #1c1c1c;
+    color: white;
+}
+
+#tzPanel .panel-detail {
+    color: rgb(255 255 255 / 72%);
+}
+
+#tzPanel .panel-detail b {
+    color: white;
 }
