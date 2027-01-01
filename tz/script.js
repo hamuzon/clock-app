@@ -10,7 +10,8 @@ const elAliasRedirect = document.getElementById('aliasRedirect');
 let panelTimer = null;
 
 const urlParams = new URLSearchParams(location.search);
-const requestedTz = urlParams.get('tz');
+const rawTz = location.search.match(/[?&]tz=([^&]*)/);
+const requestedTz = rawTz ? decodeURIComponent(rawTz[1]) : urlParams.get('tz');
 const aliasZones = {
     JST: ['Asia/Tokyo', 540],
     KST: ['Asia/Seoul', 540],
@@ -34,7 +35,7 @@ const aliasKey = requestedTz ? requestedTz.toUpperCase() : null;
 const alias = aliasKey ? aliasZones[aliasKey] : null;
 const isJst = aliasKey === 'JST';
 const isUtc = requestedTz && requestedTz.toUpperCase() === 'UTC';
-const offsetMatch = requestedTz && requestedTz.match(/^UTC([+-])(\d{1,2})(?::?(\d{2}))?$/i);
+const offsetMatch = requestedTz && requestedTz.match(/^UTC\s*([+-])?\s*(\d{1,2})(?::?(\d{2}))?$/i);
 const fixedOffsetMinutes = alias
     ? alias[1]
     : isUtc
