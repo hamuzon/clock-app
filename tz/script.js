@@ -124,3 +124,19 @@ if (fixedOffsetLabel) {
         }
     });
 }
+
+let settingsIconTimer = null;
+
+function showSettingsIconBriefly() {
+    elSettingsBtn.classList.remove('idle');
+    clearTimeout(settingsIconTimer);
+    settingsIconTimer = setTimeout(() => {
+        if (elPanel.hidden) {
+            elSettingsBtn.classList.add('idle');
+        }
+    }, 3000);
+}
+
+document.addEventListener('pointerdown', showSettingsIconBriefly);
+document.addEventListener('pointermove', showSettingsIconBriefly);
+showSettingsIconBriefly();

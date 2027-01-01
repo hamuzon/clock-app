@@ -114,6 +114,12 @@ body {
 #tzSettingsBtn.settings-btn {
     color: white;
     opacity: 0.28;
+    transition: opacity 0.35s ease;
+}
+
+#tzSettingsBtn.settings-btn.idle {
+    opacity: 0;
+    pointer-events: none;
 }
 
 #tzSettingsBtn.settings-btn:hover,
