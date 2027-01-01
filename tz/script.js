@@ -11,11 +11,32 @@ let panelTimer = null;
 
 const urlParams = new URLSearchParams(location.search);
 const requestedTz = urlParams.get('tz');
-const isJst = requestedTz && requestedTz.toUpperCase() === 'JST';
+const aliasZones = {
+    JST: ['Asia/Tokyo', 540],
+    KST: ['Asia/Seoul', 540],
+    HKT: ['Asia/Hong_Kong', 480],
+    SGT: ['Asia/Singapore', 480],
+    IST: ['Asia/Kolkata', 330],
+    GMT: ['UTC', 0],
+    BST: ['Europe/London', 60],
+    CET: ['Europe/Paris', 60],
+    EET: ['Europe/Athens', 120],
+    EST: ['America/New_York', -300],
+    CST: ['America/Chicago', -360],
+    MST: ['America/Denver', -420],
+    PST: ['America/Los_Angeles', -480],
+    AKST: ['America/Anchorage', -540],
+    HST: ['Pacific/Honolulu', -600],
+    AEST: ['Australia/Sydney', 600],
+    NZST: ['Pacific/Auckland', 720]
+};
+const aliasKey = requestedTz ? requestedTz.toUpperCase() : null;
+const alias = aliasKey ? aliasZones[aliasKey] : null;
+const isJst = aliasKey === 'JST';
 const isUtc = requestedTz && requestedTz.toUpperCase() === 'UTC';
 const offsetMatch = requestedTz && requestedTz.match(/^UTC([+-])(\d{1,2})(?::?(\d{2}))?$/i);
-const fixedOffsetMinutes = isJst
-    ? 540
+const fixedOffsetMinutes = alias
+    ? alias[1]
     : isUtc
         ? 0
         : offsetMatch
@@ -23,8 +44,8 @@ const fixedOffsetMinutes = isJst
             : null;
 const fixedOffsetLabel = fixedOffsetMinutes === null
     ? null
-    : isJst
-        ? 'JST'
+    : alias
+        ? aliasKey
         : isUtc
             ? 'UTC'
             : `UTC${fixedOffsetMinutes < 0 ? '-' : '+'}${String(Math.floor(Math.abs(fixedOffsetMinutes) / 60)).padStart(2, '0')}:${String(Math.abs(fixedOffsetMinutes) % 60).padStart(2, '0')}`;
@@ -32,7 +53,7 @@ const fixedOffsetSearchLabel = fixedOffsetMinutes === null
     ? null
     : `UTC${fixedOffsetMinutes < 0 ? '-' : '+'}${String(Math.floor(Math.abs(fixedOffsetMinutes) / 60)).padStart(2, '0')}:${String(Math.abs(fixedOffsetMinutes) % 60).padStart(2, '0')}`;
 
-if (isJst || isUtc) {
+if (alias || isUtc) {
     urlParams.set('tz', fixedOffsetLabel);
     history.replaceState(null, '', `${location.pathname}?${urlParams}${location.hash}`);
 }
@@ -155,7 +176,7 @@ document.addEventListener('pointermove', showSettingsIconBriefly);
 showSettingsIconBriefly();
 
 function representativeZone() {
-    if (isJst) return 'Asia/Tokyo';
+    if (alias) return alias[0];
     const select = document.getElementById('tzSelect');
     const option = [...select.options].find(item => item.textContent.includes(fixedOffsetSearchLabel));
     return option ? option.value : null;
