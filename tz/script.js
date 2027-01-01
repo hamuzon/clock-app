@@ -58,8 +58,11 @@ if (alias || isUtc) {
     history.replaceState(null, '', `${location.pathname}?${urlParams}${location.hash}`);
 }
 
+const language = urlParams.get('lang') === 'en' ? 'en' : 'ja';
+document.documentElement.lang = language;
+
 const tzTools = window.TimeZoneTools.init({
-    language: 'ja'
+    language
 });
 
 let zoneTimer = null;
@@ -208,4 +211,14 @@ if (elAliasRedirect.value === 'on' && fixedOffsetLabel) {
         url.searchParams.set('tz', zone);
         location.replace(url.toString());
     }
+}
+
+if (language === 'en') {
+    document.querySelector('label[for="aliasRedirect"]').textContent = 'Move UTC/JST to a region';
+    document.querySelector('label[for="zoneDisplay"]').textContent = 'Bottom timezone display';
+    elZoneDisplay.options[0].textContent = 'Always show';
+    elZoneDisplay.options[1].textContent = 'Hide';
+    elNearbyZone.textContent = 'Use nearby region';
+    elSettingsBtn.setAttribute('aria-label', 'Settings');
+    elPanel.setAttribute('aria-label', 'Settings');
 }
