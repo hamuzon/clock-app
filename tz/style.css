@@ -219,3 +219,29 @@ body.light #tzPanel .panel-detail {
 body.light #tzPanel .panel-detail b {
     color: black;
 }
+
+#tzPanel {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(255 255 255 / 35%) transparent;
+}
+
+#tzPanel::-webkit-scrollbar {
+    width: 8px;
+}
+
+#tzPanel::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+#tzPanel::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: rgb(255 255 255 / 35%);
+}
+
+body.light #tzPanel {
+    scrollbar-color: rgb(0 0 0 / 30%) transparent;
+}
+
+body.light #tzPanel::-webkit-scrollbar-thumb {
+    background: rgb(0 0 0 / 30%);
+}
