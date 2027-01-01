@@ -36,6 +36,15 @@ function initialTimeZone() {
 }
 
 let timeZone = initialTimeZone();
+let zoneTimer = null;
+
+function showZoneBriefly() {
+    elZone.classList.add('show');
+    clearTimeout(zoneTimer);
+    zoneTimer = setTimeout(() => {
+        elZone.classList.remove('show');
+    }, 1800);
+}
 
 for (const zone of timeZones) {
     const option = document.createElement('option');
@@ -87,6 +96,7 @@ elTimezone.addEventListener('change', () => {
     url.searchParams.set('tz', timeZone);
     history.replaceState(null, '', url);
     tick();
+    showZoneBriefly();
 });
 
 function layout() {
@@ -136,3 +146,4 @@ function tick() {
 window.addEventListener('resize', layout);
 layout();
 requestAnimationFrame(tick);
+showZoneBriefly();
