@@ -7,6 +7,7 @@ const elPanel = document.getElementById('tzPanel');
 const elSettingsBtn = document.getElementById('tzSettingsBtn');
 const elNearbyZone = document.getElementById('nearbyZone');
 const elAliasRedirect = document.getElementById('aliasRedirect');
+const elUtcOffsetSelect = document.getElementById('utcOffsetSelect');
 let panelTimer = null;
 
 const urlParams = new URLSearchParams(location.search);
@@ -204,13 +205,13 @@ function representativeZone() {
 }
 
 function applyAliasRedirectSetting() {
-    elAliasRedirect.value = localStorage.getItem('clock-tz-alias-redirect') || 'off';
+    elAliasRedirect.checked = (localStorage.getItem('clock-tz-alias-redirect') || 'off') === 'on';
 }
 
 elAliasRedirect.addEventListener('change', () => {
-    localStorage.setItem('clock-tz-alias-redirect', elAliasRedirect.value);
+    localStorage.setItem('clock-tz-alias-redirect', elAliasRedirect.checked ? 'on' : 'off');
     schedulePanelClose();
-    if (elAliasRedirect.value === 'on' && fixedOffsetLabel) {
+    if (elAliasRedirect.checked && fixedOffsetLabel) {
         const zone = representativeZone();
         if (zone) {
             const url = new URL(location.href);
@@ -222,7 +223,7 @@ elAliasRedirect.addEventListener('change', () => {
 
 applyAliasRedirectSetting();
 
-if (elAliasRedirect.value === 'on' && fixedOffsetLabel) {
+if (elAliasRedirect.checked && fixedOffsetLabel) {
     const zone = representativeZone();
     if (zone) {
         const url = new URL(location.href);
@@ -232,7 +233,8 @@ if (elAliasRedirect.value === 'on' && fixedOffsetLabel) {
 }
 
 if (language === 'en') {
-    document.querySelector('label[for="aliasRedirect"]').textContent = 'Move UTC/JST to a region';
+    document.querySelector('label[for="aliasRedirect"] span').textContent = 'Move UTC/JST to a region';
+    document.querySelector('label[for="utcOffsetSelect"]').textContent = 'UTC list';
     document.querySelector('label[for="zoneDisplay"]').textContent = 'Bottom timezone display';
     elZoneDisplay.options[0].textContent = 'Always show';
     elZoneDisplay.options[1].textContent = 'Hide';
@@ -240,3 +242,25 @@ if (language === 'en') {
     elSettingsBtn.setAttribute('aria-label', 'Settings');
     elPanel.setAttribute('aria-label', 'Settings');
 }
+
+for (let hour = -12; hour <= 14; hour++) {
+    const option = document.createElement('option');
+    const label = hour === 0 ? 'UTC' : `UTC${hour > 0 ? '+' : '-'}${Math.abs(hour)}`;
+    option.value = label;
+    option.textContent = label;
+    elUtcOffsetSelect.appendChild(option);
+}
+
+['UTC+05:30', 'UTC+05:45', 'UTC+08:45', 'UTC+09:30', 'UTC-03:30'].forEach(label => {
+    const option = document.createElement('option');
+    option.value = label;
+    option.textContent = label;
+    elUtcOffsetSelect.appendChild(option);
+});
+
+elUtcOffsetSelect.value = fixedOffsetLabel && fixedOffsetLabel.startsWith('UTC') ? fixedOffsetLabel : 'UTC';
+elUtcOffsetSelect.addEventListener('change', () => {
+    const url = new URL(location.href);
+    url.searchParams.set('tz', elUtcOffsetSelect.value);
+    location.href = url.toString().replace('tz=UTC%2B', 'tz=UTC+');
+});
