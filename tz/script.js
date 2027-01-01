@@ -73,6 +73,16 @@ const tzTools = window.TimeZoneTools.init({
     language
 });
 
+if (fixedOffsetLabel && elAliasRedirectValue() === 'off') {
+    const keepUrl = new URL(location.href);
+    keepUrl.searchParams.set('tz', requestedTz);
+    history.replaceState(null, '', keepUrl.toString());
+}
+
+function elAliasRedirectValue() {
+    return localStorage.getItem('clock-tz-alias-redirect') || 'off';
+}
+
 let zoneTimer = null;
 
 function showZoneBriefly() {
